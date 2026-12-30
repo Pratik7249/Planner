@@ -1,0 +1,22 @@
+[
+  {
+    "start": "week(){",
+    "end": "vision(){",
+    "sha256": "01de1e78bfa976a7d3716259c26cb27b9100cda85a6bc48803a092180fab092c"
+  },
+  {
+    "start": "year(){",
+    "end": "const year=Y",
+    "sha256": "7ad3e9c77b357e4fee4ecd14eebc17913b4319ebc444e0983ad58b6311fb640e"
+  },
+  {
+    "start": "const moneyCard=",
+    "end": "const potDlg=",
+    "sha256": "6fc74473fe40b2514e1209c86056d7cd5eb01e3802b105746cb8ed632eb2ce1c"
+  },
+  {
+    "start": "const investCard=",
+    "end": "const safeCard=",
+    "sha256": "3580b90332691140910feb562f9a367b0ee40e98546e53497df94b095771d6e1"
+  }
+]
