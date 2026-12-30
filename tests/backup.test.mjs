@@ -1,0 +1,14 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import ts from 'typescript';
+const compile=p=>ts.transpileModule(fs.readFileSync(new URL(p,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const today=url(compile('../app/today/state.ts')),reference=url(compile('../app/reference/state.ts'));
+const model=compile('../app/backup/model.ts').replace(/from ["']..\/today\/state["']/g,'from "'+today+'"').replace(/from ["']..\/reference\/state["']/g,'from "'+reference+'"');
+const {createBackup,parseBackup,applyBackup}=await import(url(model));
+const state={goals:[{id:'g',title:'Build',unit:'steps',target:1,earned:0,steps:[{id:'s',title:'Ship',done:false,children:[]}]}],days:{'2027-01-01':{habits:[true],water:2,tasks:[],note:'Remember'}},schedule:{},workouts:[],trips:[],transactions:[],deposits:[],savings:10,savingsTarget:100,habitLabels:['Read'],intentions:{},holdings:[],investMonths:{},letter:'Future',letterDate:'2027-12-31',theme:'Dark green'};
+const payload=createBackup(state);assert.equal(payload.format,'pratik-planner-backup');payload.planner.days['2027-01-01'].water=5;assert.equal(state.days['2027-01-01'].water,2);
+const restored=applyBackup(state,parseBackup(JSON.parse(JSON.stringify(payload))));assert.equal(restored.days['2027-01-01'].water,5);assert.equal(restored.letter,'Future');assert.deepEqual(applyBackup(state,parseBackup(state)),{...state,today:undefined,reference:undefined});
+for(const bad of [{},[],{format:'pratik-planner-backup',version:2},JSON.parse('{"__proto__":{"polluted":true}}'),{...payload,planner:{...state,days:{x:{water:'bad'}}}}])assert.throws(()=>parseBackup(bad));
+const original={backup2027:{'week-2026-12-28':{b:[{id:'b',t:'Deep work',d:4,s:540,l:120,k:0}]},money:{p:[{s:40,g:100}]}}};const migrated=applyBackup(state,parseBackup(original));assert.equal(migrated.savings,40);assert.equal(migrated.schedule['2027-01-01'][0].time,'09:00');assert.equal(migrated.letter,'Future');assert.equal(applyBackup(migrated,parseBackup(original)).schedule['2027-01-01'].length,1);
+for(const path of ['../app/globals.css','../public/today/index.html','../public/reference/index.html'])assert(fs.readFileSync(new URL(path,import.meta.url),'utf8').includes('scrollbar-width'));
+assert(fs.readFileSync(new URL('../app/backup/BackupMenu.tsx',import.meta.url),'utf8').includes('Before restore'));
+console.log('PASS: backup roundtrip, older formats, original migration, invalid-file rejection, isolated snapshots and hidden scrollbar rules.');

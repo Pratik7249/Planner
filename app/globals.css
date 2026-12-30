@@ -3040,3 +3040,128 @@ h1 > span {
     font-size: 13px;
   }
 }
+/* Scroll remains available with wheel, touch and keyboard. */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.backup-dialog {
+  width: min(650px, calc(100% - 32px));
+  max-height: 85dvh;
+  overflow: auto;
+  background: #181a1b;
+  color: #f5f5ee;
+  border: 1px solid #343638;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 25px 100px #0009;
+}
+.backup-dialog::backdrop {
+  background: #000b;
+}
+.backup-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.backup-heading h2 {
+  font:
+    700 36px "Barlow Condensed",
+    sans-serif;
+  margin: 0;
+}
+.backup-dialog p {
+  color: #b7b8b4;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.backup-dialog button {
+  border: 0;
+  border-radius: 22px;
+  background: #292c2e;
+  color: #f5f5ee;
+  padding: 10px 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.backup-dialog button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.backup-dialog button:focus-visible,
+.backup-dialog input:focus-visible {
+  outline: 2px solid #dcff58;
+  outline-offset: 3px;
+}
+.backup-heading button {
+  font-size: 25px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+.backup-actions,
+.backup-save,
+.backup-row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.backup-actions > button:first-child,
+.backup-save button {
+  background: #dcff58;
+  color: #12150a;
+}
+.backup-save {
+  margin-top: 18px;
+}
+.backup-save input {
+  flex: 1;
+  min-width: 120px;
+  background: #242628;
+  border: 1px solid #3a3c3c;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 14px;
+}
+.backup-confirm {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #dcff58;
+  border-radius: 18px;
+}
+.backup-status {
+  min-height: 22px;
+  color: #dcff58 !important;
+}
+.backup-dialog h3 {
+  font-size: 17px;
+}
+.backup-dialog h3 span {
+  color: #a5a6a1;
+  margin-left: 8px;
+}
+.backup-list article {
+  padding: 16px 0;
+  border-top: 1px solid #343638;
+}
+.backup-list small {
+  display: block;
+  color: #a5a6a1;
+  margin: 6px 0 12px;
+  font-size: 12px;
+}
+.backup-row-actions button {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.backup-footnote {
+  border-top: 1px solid #343638;
+  padding-top: 16px;
+  font-size: 12px !important;
+}

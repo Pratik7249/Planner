@@ -1,5 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
+import BackupMenu from "../backup/BackupMenu";
+import type { ParsedBackup } from "../backup/model";
 import TodayView from "../today/TodayView";
 import ReferenceView, { type ReferenceSnapshot } from "./ReferenceView";
 import type { HostPlannerState, TodaySnapshot } from "../today/state";
@@ -13,8 +15,10 @@ type Props = {
   onToday: (s: TodaySnapshot) => void;
   onReference: (s: ReferenceSnapshot) => void;
   onExport: () => void;
+  onRestore: (backup: ParsedBackup) => void;
 };
 export default function UnifiedPlanner(p: Props) {
+  const [backups, setBackups] = useState(false);
   const [effect, setEffect] = useState<{ name: string; sequence: number }>();
   const [control, setControl] = useState<"sky" | "sounds" | "focus" | null>(
     null,
@@ -68,6 +72,28 @@ export default function UnifiedPlanner(p: Props) {
         </nav>
         <div className="unified-tools">
           <button
+            title="Backups"
+            aria-label="Backups"
+            disabled={!p.ready}
+            onClick={() => {
+              setControl(null);
+              setBackups(true);
+            }}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <path d="M4 8h16v13H4zM3 3h18v5H3zM9 12h6" />
+            </svg>
+            <span>Backup</span>
+          </button>
+          <button
             onClick={() => setControl("sky")}
             title="Pick your sky"
             aria-label="Pick your sky"
@@ -86,6 +112,13 @@ export default function UnifiedPlanner(p: Props) {
           </button>
         </div>
       </header>
+      {backups && (
+        <BackupMenu
+          state={p.state}
+          onRestore={p.onRestore}
+          onClose={() => setBackups(false)}
+        />
+      )}
       <section className="unified-content">
         {p.tab === "Today" && (
           <TodayView

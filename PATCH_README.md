@@ -41,3 +41,13 @@ Original reference data is namespaced separately from the untouched uploaded HTM
 - Live OAuth and audio playback were not exercised in a browser for this revision. No browser preview was opened, as requested. Review locally after rebuilding.
 
 See `GOOGLE_CALENDAR_SETUP.md` for the existing one-time OAuth setup. `PATCH_MANIFEST.json` lists all included changes.
+
+## Backup and scrollbar update
+
+- Scrollbar tracks and thumbs are hidden in the planner, sky picker and both embedded views. Wheel, touch and keyboard scrolling remain enabled.
+- The header now has a Backup button without changing the main navigation position.
+- Download backup exports the full planner, including Today, original Week/Year/Money records, sky preferences, goals and India trips, as versioned JSON.
+- Save in browser stores a named snapshot in IndexedDB. Load backup file validates JSON and offers Restore or Store without restoring. Saved snapshots can be loaded, downloaded or deleted.
+- Restore first stores a separate “Before restore” snapshot. If storage fails, restoration stops and shows the error. Full backups replace planner data; Today-only and original Focus backups merge their supported records. Existing plain planner JSON exports are supported too.
+- Browser saves belong to the current device/browser/site origin. Clearing site data removes them. Download JSON copies for durable backups or moving to another device. Google OAuth access tokens live only in memory and are not exported.
+- Validation: TypeScript, backup format/restore checks, existing Today synchronization checks, original renderer hash checks, and production static build. No browser preview or live Google Calendar write was performed.

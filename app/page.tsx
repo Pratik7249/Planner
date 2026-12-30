@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { cities } from "./cities";
 import { FocusTimer, Investments, Letter, type Holding } from "./extras";
+import { applyBackup, createBackup, downloadBackup } from "./backup/model";
 import UnifiedPlanner from "./reference/UnifiedPlanner";
 import { mergeReferenceState } from "./reference/state";
 import type { ReferenceSnapshot } from "./reference/ReferenceView";
@@ -330,6 +331,7 @@ function Steps({
   );
 }
 export default function Home() {
+  const [restoreEpoch, setRestoreEpoch] = useState(0);
   const [tab, setTab] = useState("Today"),
     [date, setDate] = useState(new Date()),
     [data, setData] = useState<Data>(base),
@@ -594,15 +596,7 @@ export default function Home() {
     }));
     setSearch("");
   };
-  const backup = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
-    );
-    a.download = "daylight-backup.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
+  const backup = () => downloadBackup(createBackup(data));
   const yearDays = Array.from(
     {
       length:
@@ -2149,6 +2143,22 @@ export default function Home() {
   );
   return (
     <UnifiedPlanner
+      key={restoreEpoch}
+      onRestore={(parsed) => {
+        const restored = applyBackup(data, parsed) as Data;
+        localStorage.setItem("daylight-planner-v1", JSON.stringify(restored));
+        localStorage.removeItem("pratik-today-design-v2");
+        localStorage.removeItem("pratik-original-2027");
+        localStorage.setItem("pratik-original-2027-snd", "0");
+        localStorage.setItem(
+          "pratik-original-2027-theme",
+          restored.reference?.sky?.id || "lime",
+        );
+        setData(restored);
+        setTab("Today");
+        setDate(new Date());
+        setRestoreEpoch((x) => x + 1);
+      }}
       tab={tab}
       date={key(date) === key(new Date()) ? undefined : key(date)}
       state={data}

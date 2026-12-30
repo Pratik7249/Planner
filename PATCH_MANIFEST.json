@@ -1,166 +1,125 @@
 {
-  "base": "2027 planner.zip",
-  "reference": "Focus 2027.html",
   "cumulative": true,
-  "changes": [
-    "One shared stationary navbar",
-    "Original Week and Year renderers",
-    "Original savings jars, monthly investing, safety net",
-    "Sky picker and original sound controls",
-    "Gym view removed; India trips below Goals"
+  "base": "2027 planner.zip",
+  "checks": [
+    "TypeScript",
+    "backup restore tests",
+    "Today tests",
+    "original renderer hashes",
+    "production build"
   ],
   "files": [
     {
+      "path": "PATCH_README.md",
+      "sha256": "8ce0b6426a318b8f27962e60723e5958ab68fef7a003df62a7ee7ba1b562c933"
+    },
+    {
       "path": "GOOGLE_CALENDAR_SETUP.md",
-      "kind": "new",
-      "bytes": 3219,
       "sha256": "4b702c58172939f09bbf0d923f8c2df045ec92cf7a9f8d96f2475ce5d25274b2"
     },
     {
-      "path": "PATCH_README.md",
-      "kind": "new",
-      "bytes": 4470,
-      "sha256": "0119dc1080d3871790e95a8ea6794620b3dfd92ab2388269fd27e4941f8205c9"
+      "path": "app/page.tsx",
+      "sha256": "45cc956ede10fb5f71e1972f8fed38750bcbaf0bfbe9bd4658e90129af2555cb"
     },
     {
       "path": "app/extras.tsx",
-      "kind": "modified",
-      "bytes": 9529,
       "sha256": "3a58b17f0427507fcd7fef74e84fa9ba21625e2c709ce38b8695771e66316d07"
     },
     {
       "path": "app/globals.css",
-      "kind": "modified",
-      "bytes": 51328,
-      "sha256": "4c141e0d5e70fa7805fcaef75191bee7d9b527d5d0fd65a95114527483089245"
-    },
-    {
-      "path": "app/page.tsx",
-      "kind": "modified",
-      "bytes": 72081,
-      "sha256": "4f1eab261d46dfaee3c1f61153c4fc60d41213d9b28d7679a27e293bf429eb27"
-    },
-    {
-      "path": "app/reference/ReferenceView.tsx",
-      "kind": "new",
-      "bytes": 2727,
-      "sha256": "586dc57b6a4ebcdaca6513022f61f951f94f60b34e57cc427e5563d187d2a109"
-    },
-    {
-      "path": "app/reference/UnifiedPlanner.tsx",
-      "kind": "new",
-      "bytes": 3470,
-      "sha256": "6b1977ca29d918975498a712194333753cbd7b8f3d1a9cee965051b80710d4ef"
-    },
-    {
-      "path": "app/reference/state.ts",
-      "kind": "new",
-      "bytes": 2704,
-      "sha256": "ea966c07600399179638eb2268990aded03614f03cc2b53699ded2c9ddc2871d"
-    },
-    {
-      "path": "app/today/TodayView.tsx",
-      "kind": "new",
-      "bytes": 3677,
-      "sha256": "0cf1f0f262875f5aa95acddff4cf8f59a30923826b7983145fb8cb23504c97a5"
-    },
-    {
-      "path": "app/today/state.ts",
-      "kind": "new",
-      "bytes": 8501,
-      "sha256": "a6a960f3f9bda22ea2d488f3cf89b0a6650b3d9570b8c2cc10f20e3ef0d61499"
-    },
-    {
-      "path": "public/reference/index.html",
-      "kind": "new",
-      "bytes": 1142252,
-      "sha256": "66ce1555495b1cc473219979931e2744640add7702706b40746a05c7e2451bf0"
-    },
-    {
-      "path": "public/today/Barlow-Condensed-OFL.txt",
-      "kind": "new",
-      "bytes": 4377,
-      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
-    },
-    {
-      "path": "public/today/Barlow-OFL.txt",
-      "kind": "new",
-      "bytes": 4377,
-      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
-    },
-    {
-      "path": "public/today/fonts/barlow-400.ttf",
-      "kind": "new",
-      "bytes": 82624,
-      "sha256": "a35caa4687f434d66453c1fe423d7074cfa9fd7ab80c19b0780f3862887d2fc9"
-    },
-    {
-      "path": "public/today/fonts/barlow-500.ttf",
-      "kind": "new",
-      "bytes": 81924,
-      "sha256": "91c841fdfa8e7b94ffedbb983a363947ba6ed720f3bbf0c71d48b618053655bc"
-    },
-    {
-      "path": "public/today/fonts/barlow-600.ttf",
-      "kind": "new",
-      "bytes": 85876,
-      "sha256": "c15439e7a03af5714282ec1780ff7b0214ec6a7db96300b54928dbcd2569ca0c"
-    },
-    {
-      "path": "public/today/fonts/barlow-700.ttf",
-      "kind": "new",
-      "bytes": 85776,
-      "sha256": "74103fd6d41bc32c63aa2e6eb3db619ddb80ce9ca1b1420d5548a23b8ee5d154"
-    },
-    {
-      "path": "public/today/fonts/barlow-condensed-600.ttf",
-      "kind": "new",
-      "bytes": 86636,
-      "sha256": "0d85af813fc3ed87db0c6265515689b2eef5cbaf7aab17922528dfc95a2cd73f"
-    },
-    {
-      "path": "public/today/fonts/barlow-condensed-700.ttf",
-      "kind": "new",
-      "bytes": 87120,
-      "sha256": "7dde307fa887fc65ff5830cfada77a7decc5dae8d3c816c9d39ba3f1af1c4ed7"
-    },
-    {
-      "path": "public/today/index.html",
-      "kind": "new",
-      "bytes": 784193,
-      "sha256": "d7e93c6664df6361d7befd17d829878a0187939bac8daae50f14291cd3d59667"
+      "sha256": "257243f4b32c71d598ef853f618c1e3ccd51d76de16e88bc9a153424e39891e6"
     },
     {
       "path": "scripts/serve.mjs",
-      "kind": "modified",
-      "bytes": 1504,
       "sha256": "bbc23399715a2643d35412983b56743165ce1a6dcd2156563173755105010b6a"
     },
     {
       "path": "tests/original-renderer-hashes.json",
-      "kind": "new",
-      "bytes": 587,
       "sha256": "061a203c2c89f63e4139bb6048b5c7abec4bbe39a9556d57502173d1a93dfcbc"
     },
     {
       "path": "tests/original-sections.test.mjs",
-      "kind": "new",
-      "bytes": 2522,
       "sha256": "f840934d4a65c7fca6bbc66ef05e79ef7929fd6e885abd10d232b1adc656882a"
     },
     {
       "path": "tests/today-update.test.mjs",
-      "kind": "new",
-      "bytes": 7214,
       "sha256": "832a63656c26f8f6829548da8ccbb30fccbe24136fd2b3cf0733e204828e5284"
+    },
+    {
+      "path": "tests/backup.test.mjs",
+      "sha256": "cf465083d2638c48e6ebd7274618dc26aef3405b2b5f2587dff7bc0fa27f45c5"
+    },
+    {
+      "path": "public/today/Barlow-Condensed-OFL.txt",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "public/today/Barlow-OFL.txt",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "public/today/index.html",
+      "sha256": "51b3ed663ccd7f4ae13b41a308196b06be6135fb3ff2a941626bfb2784b0fcdd"
+    },
+    {
+      "path": "public/reference/index.html",
+      "sha256": "21e3098ff890a8f9ffec638478820d840a016e0a478fb08ba12595b405b40527"
+    },
+    {
+      "path": "public/today/fonts/barlow-600.ttf",
+      "sha256": "c15439e7a03af5714282ec1780ff7b0214ec6a7db96300b54928dbcd2569ca0c"
+    },
+    {
+      "path": "public/today/fonts/barlow-condensed-600.ttf",
+      "sha256": "0d85af813fc3ed87db0c6265515689b2eef5cbaf7aab17922528dfc95a2cd73f"
+    },
+    {
+      "path": "public/today/fonts/barlow-500.ttf",
+      "sha256": "91c841fdfa8e7b94ffedbb983a363947ba6ed720f3bbf0c71d48b618053655bc"
+    },
+    {
+      "path": "public/today/fonts/barlow-700.ttf",
+      "sha256": "74103fd6d41bc32c63aa2e6eb3db619ddb80ce9ca1b1420d5548a23b8ee5d154"
+    },
+    {
+      "path": "public/today/fonts/barlow-400.ttf",
+      "sha256": "a35caa4687f434d66453c1fe423d7074cfa9fd7ab80c19b0780f3862887d2fc9"
+    },
+    {
+      "path": "public/today/fonts/barlow-condensed-700.ttf",
+      "sha256": "7dde307fa887fc65ff5830cfada77a7decc5dae8d3c816c9d39ba3f1af1c4ed7"
+    },
+    {
+      "path": "app/today/state.ts",
+      "sha256": "a6a960f3f9bda22ea2d488f3cf89b0a6650b3d9570b8c2cc10f20e3ef0d61499"
+    },
+    {
+      "path": "app/today/TodayView.tsx",
+      "sha256": "0cf1f0f262875f5aa95acddff4cf8f59a30923826b7983145fb8cb23504c97a5"
+    },
+    {
+      "path": "app/backup/storage.ts",
+      "sha256": "b3c889bf50d114005d79e16b46ba1eb0c7702bc0244a02df01f2f53b95ecf8ab"
+    },
+    {
+      "path": "app/backup/model.ts",
+      "sha256": "d06785ab4dc6407aced0798f0d483000e5a75b38e68b4d028c4a3c6ca3f56c6a"
+    },
+    {
+      "path": "app/backup/BackupMenu.tsx",
+      "sha256": "1426f1a5782aef26bc2ccf0826a3625b0864d4da864f4d8ecb404a4181bf5991"
+    },
+    {
+      "path": "app/reference/state.ts",
+      "sha256": "ea966c07600399179638eb2268990aded03614f03cc2b53699ded2c9ddc2871d"
+    },
+    {
+      "path": "app/reference/ReferenceView.tsx",
+      "sha256": "586dc57b6a4ebcdaca6513022f61f951f94f60b34e57cc427e5563d187d2a109"
+    },
+    {
+      "path": "app/reference/UnifiedPlanner.tsx",
+      "sha256": "e4e485f74796c6ff4c8c910b1686a304e32150b0901dd2ebb16e15240c02676c"
     }
-  ],
-  "unchanged_original_files": 44,
-  "validation": {
-    "typescript": "passed",
-    "production_build": "passed",
-    "state_tests": "passed",
-    "original_renderer_hashes": "passed",
-    "browser_audio_oauth": "not exercised; local review required"
-  }
+  ]
 }
